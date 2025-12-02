@@ -1,9 +1,24 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, Navigate } from 'react-router-dom'
 import { supabase } from '@/lib/supabase'
+import { useAuth } from '@/contexts/AuthContext'
 
 export function LandingPage() {
+  const { user, loading } = useAuth()
   const [email, setEmail] = useState('')
+
+  // Redirect authenticated users to the app
+  if (loading) {
+    return (
+      <div className="flex h-screen items-center justify-center bg-[#FDFCFB]">
+        <div className="text-muted-foreground">Loading...</div>
+      </div>
+    )
+  }
+
+  if (user) {
+    return <Navigate to="/app" replace />
+  }
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
   const [errorMessage, setErrorMessage] = useState('')
 
