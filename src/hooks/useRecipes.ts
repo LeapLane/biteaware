@@ -1,7 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { supabase } from '@/lib/supabase'
 import { useAuth } from '@/contexts/AuthContext'
-import type { Tables, TablesInsert } from '@/types/database'
+import type { Tables } from '@/types/database'
 
 type Recipe = Tables<'recipe'>
 type Food = Tables<'food'>

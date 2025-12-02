@@ -32,3 +32,5 @@ lerna-debug.log*
 
 # MCP config (contains project ID)
 .mcp.json
+.vercel
+.env*.local
